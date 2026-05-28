@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Digital Zoo Manager</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: rgb(137, 183, 223);
+      text-align: center;
+      color: #222222;
+    }
+
+    h1 {
+      color: darkgreen;
+    }
+
+    #zoo {
+      width: 420px;
+      border: 3px solid lightcyan;
+      border-radius: 12px;
+      background-color: white;
+      margin: 20px auto;
+      padding: 15px;
+    }
+
+    .zone {
+      border: 2px solid seagreen;
+      border-radius: 8px;
+      margin: 10px;
+      padding: 12px;
+      background-color: #f0fff0;
+      text-align: left;
+    }
+
+    .animal {
+      font-weight: bold;
+      color: darkorange;
+    }
+
+    button {
+      background-color: lightsteelblue;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 22px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #output {
+      width: 420px;
+      border: 2px dashed darkkhaki;
+      border-radius: 10px;
+      background-color: #ffffff;
+      margin: 20px auto;
+      padding: 12px;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>My Digital Zoo Manager</h1>
+
+  <p>
+    Use JavaScript and the DOM to explore animals, zones, parent nodes,
+    child nodes, and sibling nodes.
+  </p>
+
+  <div id="zoo">
+
+    <div class="zone" id="zebraZone">
+      <h2>Lion Zone</h2>
+      <p>Animal: <span class="animal">zebra</span></p>
+    </div>
+
+    <div class="zone" id="elephantZone">
+      <h2>Elephant Zone</h2>
+      <p>Animal: <span class="animal">Elephant</span></p>
+    </div>
+
+    <div class="zone" id="dogZone">
+      <h2>Panda Zone</h2>
+      <p>Animal: <span class="animal">dog</span></p>
+    </div>
+
+  </div>
+
+  <button onclick="manageZoo()">Manage Zoo</button>
+
+  <div id="output">
+    
+  </div>
+
+  <script>
+    function manageZoo() {
+
+      
+      let zoo = document.getElementById("zoo");
+      let lionZone = document.getElementById("zebraZone");
+      let elephantZone = document.getElementById("elephantZone");
+      let pandaZone = document.getElementById("dogZone");
+      let output = document.getElementById("output");
+
+      
+      let parentNodeName = zebraZone.parentNode.id;
+      
+      let firstChildZone = zoo.children[0].id;
+      let secondChildZone = zoo.children[1].id;
+      let nextSiblingZone = zebraZone.nextElementSibling.id;
+      let previousSiblingZone = dogZone.previousElementSibling.id;
+
+
+      let elementNodeType = zebraZone.nodeType;
+      let textNodeType = zebraZone.firstChild.nodeType;
+
+      lionZone.style.backgroundColor = "#fff3cd";
+      elephantZone.style.backgroundColor = "#d1ecf1";
+      pandaZone.style.backgroundColor = "#f8d7da";
+
+      lionZone.querySelector("h2").innerHTML = "Updated zebra Zone";
+      elephantZone.querySelector("h2").innerHTML = "Updated Elephant Zone";
+      pandaZone.querySelector("h2").innerHTML = "Updated dog Zone";
+
+      output.innerHTML =
+        "<strong>DOM Tree Information:</strong><br>" +
+        "Parent of zebra Zone: " + parentNodeName + "<br>" +
+        "First child of Zoo: " + firstChildZone + "<br>" +
+        "Second child of Zoo: " + secondChildZone + "<br><br>" +
+
+        "<strong>Sibling Node Information:</strong><br>" +
+        "Next sibling of zebra Zone: " + nextSiblingZone + "<br>" +
+        "Previous sibling of Panda Zone: " + previousSiblingZone + "<br><br>" +
+
+        "<strong>Types of Nodes:</strong><br>" +
+        "zebra Zone element node type: " + elementNodeType + "<br>" +
+        "zebra Zone first child text node type: " + textNodeType + "<br><br>" +
+
+        "<strong>DOM Update:</strong><br>" +
+        "The animal zone headings and background colours were updated using JavaScript.";
+    }
+  </script>
+
+</body>
+</html>
